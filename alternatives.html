@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style_alternatives.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lisu+Bosa&family=Lobster&display=swap" rel="stylesheet">
+    <title>MedSelect Alternatives</title>
+</head>
+<body>
+    <div id="navbar">
+        <div>
+            <a href="index.html"><i class="fa-solid fa-house"></i></a>
+        </div>
+        <div id="title">
+            MedSelect
+        </div>
+        <div id="account-btn">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </div>
+    <div id="search">
+        <div id="input">
+            <input type="text" placeholder="Enter medicine name">
+            <a id="alt" href="alternatives.html"><i class="fa-solid fa-less-than-equal"></i>&#160;<i class="fa-solid fa-greater-than-equal"></i></a>
+            <a id="review" href="reviews.html"><i class="fa-solid fa-star"></i></a>
+        </div>
+    </div>
+    <div id="main-content">
+        <div class="card">
+            <div class="card-content">
+                <p>Welchol</p>
+                <p>Type: Brand</p>
+                <p>Manufacturer: Cosette Pharma</p>
+                <p>Active Ingredients:</p>
+                <ul>
+                    <li><span>Colesevelam hydrochloride</span><br><span>(bile acid sequestrant)</span></li>
+                </ul>
+                <div>
+                    <a href="#">Reviews</a>
+                    <a href="#"><i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-content">
+                <p id="med-name"></p>
+                <p id="med-type"></p>
+                <p id="manufacturer"></p>
+                <p>Active Ingredients:</p>
+                <ul id="ingredients">
+                </ul>
+                <div>
+                    <a href="#">Reviews</a>
+                    <a href="#"><i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+            <div id="nav-btns">
+                <button onclick="prevCard()" id="prev-btn">PREV</button>
+                <button onclick="nextCard()" id="next-btn">NEXT</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    const data = [["Colesevelam HCI", "Generic", "Ascend", "Colesevelam", "bile acid sequestrant"], 
+    ["Colestipol HCI Tabs", "Generic", "Zydus", "Colestipol hydrocholoride", "bile acid sequestrant"], 
+    ["Cholestyramine", "Generic", "Epic Pharma", "Cholestyramine", "bile acid sequestrant"]];
+
+    let i = 0;
+    document.getElementById("prev-btn").disabled = true;
+    displayData(data[i]);
+    
+    function displayData(alt) {
+        document.getElementById("med-name").innerText = alt[0];
+        document.getElementById("med-type").innerText = "Type: " + alt[1];
+        document.getElementById("manufacturer").innerText = "Manufacturer: " + alt[2];
+        document.getElementById("ingredients").innerHTML = "<li><span>" + alt[3] + "</span><br><span>(" + alt[4] + ")</span></li>";
+    }
+
+    function prevCard() {
+        i--;
+        if (i == 0) {
+            document.getElementById("prev-btn").disabled = true;
+        }
+        if (i >= 0) {
+            displayData(data[i]);
+            document.getElementById("next-btn").disabled = false;
+        } 
+    }
+
+    function nextCard() {
+        i++;
+        if (i == data.length - 1) {
+            document.getElementById("next-btn").disabled = true;
+        }
+        if (i < data.length) {
+            displayData(data[i]);
+            document.getElementById("prev-btn").disabled = false;
+        }        
+    }
+</script>
+</html>
